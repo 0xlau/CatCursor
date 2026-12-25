@@ -1,0 +1,17 @@
+.DS_Store
+.build/
+.swiftpm/
+dist/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.app/
+*.dmg
+*.zip
+*.log
+.env*
+*.p12
+*.p8
+*.mobileprovision
+*.keychain*
+*.xcarchive/

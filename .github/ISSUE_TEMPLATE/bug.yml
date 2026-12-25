@@ -1,0 +1,17 @@
+name: Bug report / 问题反馈
+description: Report a reproducible problem with Cat Cursor.
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Cat Cursor version, macOS version and chip
+      placeholder: v1.0.0, macOS 26, Apple silicon
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected result and actual result
+      description: Include your input device, relevant settings and display layout. Remove private information before attaching media.
+    validations:
+      required: true

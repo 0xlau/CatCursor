@@ -1,0 +1,52 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.87500,0.87500,0.87500,1.00000"
+  },
+  "groups": [
+    {
+      "name": "Click",
+      "layers": [
+        {
+          "image-name": "Pointer.svg",
+          "name": "Pointer"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.8
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      },
+      "specular": true
+    },
+    {
+      "name": "Midnight",
+      "layers": [
+        {
+          "image-name": "Kitten.png",
+          "name": "Kitten",
+          "position": {
+            "scale": 0.685,
+            "translation-in-points": [
+              -19,
+              -13
+            ]
+          }
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.45
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

@@ -1,0 +1,13 @@
+"Settings…" = "设置…";
+"Quit" = "退出";
+"Cat Cursor Settings" = "Cat Cursor 设置";
+"Cat and pointer preview" = "猫咪与光标预览";
+"Choose a cat" = "猫咪品种";
+"Midnight" = "黑猫";
+"Marmalade" = "橘色虎斑";
+"Cat size" = "猫咪大小";
+"Pointer gap" = "光标间距";
+"Max follow speed" = "最大跟随速度";
+"Hide system pointer" = "隐藏系统光标";
+"Slide left to let your cat chase the pointer. Slide all the way right for instant tracking." = "向左调慢，猫咪会跑着追赶光标。最右端为即时跟随。";
+"Animation stopped. Reopen Cat Cursor." = "动画已停止，请重新打开 Cat Cursor。";

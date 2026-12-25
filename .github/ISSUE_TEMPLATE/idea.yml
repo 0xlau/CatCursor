@@ -1,0 +1,10 @@
+name: Feature request / 功能建议
+description: Suggest a change to Cat Cursor.
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What would you like your cat to do?
+      description: Describe a concrete interaction and when it would help.
+    validations:
+      required: true

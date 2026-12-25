@@ -48,7 +48,17 @@ cat > "$app/Contents/Info.plist" <<PLIST
 </dict></plist>
 PLIST
 plutil -lint "$app/Contents/Info.plist" "$resources"/*.lproj/Localizable.strings
-codesign --force --sign - --timestamp=none "$app"
+case "${SIGN_MODE:-development}" in
+  development) codesign --force --sign - --timestamp=none "$app" ;;
+  personal)
+    identity='Developer ID Application: PEIQIANG LIU (ZK7D6M3F8L)'
+    flags=(--force --options runtime --timestamp --sign "$identity")
+    if [[ -n "${SIGNING_KEYCHAIN:-}" ]]; then flags+=(--keychain "$SIGNING_KEYCHAIN"); fi
+    codesign "${flags[@]}" "$app"
+    scripts/verify-identity.sh "$app"
+    ;;
+  *) echo "Unsupported signing mode" >&2; exit 1 ;;
+esac
 scripts/verify.sh "$app"
 if [[ -e 'dist/Cat Cursor.app' ]]; then
   mv 'dist/Cat Cursor.app' "$work/previous.app"

@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    name: Intel · test and package both architectures
+    name: Intel · test and build both architectures
     runs-on: macos-26-intel
     timeout-minutes: 20
     steps:
@@ -38,8 +38,47 @@ jobs:
         run: |
           swift test
           node Tests/WebKit/TestOverlay.cjs
-      - name: Build and verify universal DMG and ZIP
-        run: scripts/package.sh
+      - name: Build the development app
+        if: github.ref_type != 'tag'
+        run: scripts/build.sh
+      - name: Refuse to release an ad hoc signature
+        if: github.ref_type != 'tag'
+        run: |
+          if scripts/verify-identity.sh 'dist/Cat Cursor.app' >/dev/null 2>&1; then
+            echo "Unexpected release identity in a development build" >&2
+            exit 1
+          fi
+      - name: Require a release tag on the current main commit
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git rev-parse HEAD)" = "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+
+  sign:
+    name: Personal Developer ID · sign, notarize and staple
+    needs: build
+    if: github.repository == '0xlau/CatCursor' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-26-intel
+    environment: personal-developer-id
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the universal app before loading secrets
+        run: scripts/build.sh
+      - name: Sign with the personal identity and notarize both containers
+        env:
+          PERSONAL_CERT_P12: ${{ secrets.PERSONAL_CERT_P12 }}
+          PERSONAL_CERT_PASSWORD: ${{ secrets.PERSONAL_CERT_PASSWORD }}
+          PERSONAL_NOTARY_KEY: ${{ secrets.PERSONAL_NOTARY_KEY }}
+          PERSONAL_NOTARY_KEY_ID: ${{ secrets.PERSONAL_NOTARY_KEY_ID }}
+          PERSONAL_NOTARY_ISSUER: ${{ secrets.PERSONAL_NOTARY_ISSUER }}
+        run: scripts/sign-release.sh
+      - name: Verify signed app in ZIP, signed disk image and app inside it
+        run: scripts/verify-distribution.sh
       - name: Keep only distribution files
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -75,7 +114,7 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    needs: build
+    needs: sign
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 10

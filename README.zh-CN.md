@@ -46,7 +46,7 @@ macOS 客户端使用 Swift、AppKit、SwiftUI 和 WebKit 开发。小猫与动�
 2. 打开磁盘映像或解压 ZIP，将 **Cat Cursor.app** 拖入「应用程序」。
 3. 启动后，在菜单栏寻找猫头图标。应用没有常驻的 Dock 窗口。
 
-> **自 v1.0.1 起**，官方 DMG 和两种下载包中的应用均由 **PEIQIANG LIU** 的个人 Developer ID（团队 `ZK7D6M3F8L`）签名，并已通过 Apple 公证。旧版 v1.0.0 和本地开发构建使用临时签名。
+> **自 v1.0.2 起**，官方 DMG 和两种下载包中的应用均由 **PEIQIANG LIU** 的个人 Developer ID（团队 `ZK7D6M3F8L`）签名，并已通过 Apple 公证。旧版 v1.0.0 和本地开发构建使用临时签名。
 
 <details>
 <summary>如何校验下载文件</summary>

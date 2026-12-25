@@ -47,7 +47,7 @@ One download works on **Apple silicon and Intel Macs running macOS Sonoma 14 or 
 2. Open the disk image or extract the ZIP. Drag **Cat Cursor.app** to **Applications**.
 3. Open **Cat Cursor**. Look for a cat face in the menu bar. There is no Dock window.
 
-> **Starting with v1.0.1**, the official DMG and the app in both downloads are signed by **PEIQIANG LIU** (Developer ID team `ZK7D6M3F8L`) and notarized by Apple. The original v1.0.0 used an ad hoc signature. Local development builds are still ad hoc signed.
+> **Starting with v1.0.2**, the official DMG and the app in both downloads are signed by **PEIQIANG LIU** (Developer ID team `ZK7D6M3F8L`) and notarized by Apple. The original v1.0.0 used an ad hoc signature. Local development builds are still ad hoc signed.
 
 <details>
 <summary>Verify your download</summary>

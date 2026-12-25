@@ -28,4 +28,4 @@ Run `swift test`, `node Tests/WebKit/TestOverlay.cjs` (Node 22+) and `./scripts/
 
 Update `VERSION` and `docs/release.md` together. Run `./scripts/package.sh` and check both archives. After the main branch passes, push a new annotated tag matching `v$(cat VERSION)`. Never reuse a published version tag.
 
-The workflow builds one Universal 2 bundle, runs the tests on Apple silicon and Intel, and verifies the downloaded archive on Intel. Only a version tag can reach the job with release write permission. Pull requests and manual workflow runs cannot publish a release.
+The workflow runs two standard GitHub-hosted macOS jobs in parallel. The Intel job packages the Universal 2 build and verifies both archives. The Apple silicon job independently builds and runs the universal executable with Xcode 27. The release job rechecks both uploaded files against their SHA-256 manifest. Only a version tag can reach the job with release write permission. Pull requests and manual workflow runs cannot publish a release.

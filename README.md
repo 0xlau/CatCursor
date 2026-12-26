@@ -65,13 +65,15 @@ The result should end in `OK`. Checksums verify file integrity, not developer id
 
 ## Usage
 
-<img align="right" width="340" alt="Cat Cursor settings with the two cat portraits, three sliders and the pointer switch" src="docs/images/settings.png">
+<img align="right" width="340" alt="Pointer style, dot size, follow speed and idle settings" src="docs/images/pointer-settings.png">
 
-Click the **cat face → Settings…** to pick a coat, adjust the size and gap, or hide the system pointer. Changes are saved automatically.
+Open **cat face → Settings…** to choose a coat and switch between **System pointer** and **Black dot**. The menu also lets you switch the dot on or off, pause the cat or quit.
 
-**Try a chase.** Turn off **Hide system pointer**, drag **Max follow speed** to the left, then move the arrow quickly. Your cat runs to catch up. Move the slider all the way right for instant tracking.
+**Try a chase.** Move **Max follow speed** to the left and flick the pointer. During a drag, the front paws stay at the grab point. Release to resume the chase.
 
-While you drag, the paws stay at the actual grab point. Let go to restore your preferred speed and spacing. To stop the app, choose **Quit** from the cat menu.
+**Try a catch.** With the dot and idle hiding on, stop for a second. The cat pins the dot, scoops it under its paws and falls asleep. Nudge the mouse for a sleepy glance or move quickly to start another chase.
+
+Turn off **Pointer feedback** for a plain dot. Turn off idle hiding to keep either pointer visible.
 
 <br clear="right">
 
@@ -84,9 +86,9 @@ While you drag, the paws stay at the actual grab point. Let go to restore your p
 | Change output volume | Meows visually on supported audio devices |
 | Shake gently or vigorously | Purrs and turns, or spins and tumbles |
 | Launch another app | Briefly shows a waiting animation |
-| Leave the pointer still, then move | Sits down, naps and wakes up |
+| Leave the pointer still, then move | Curls up, then looks for the pointer or runs after it |
 
-**Privacy.** Both cats and their animations are bundled for offline use. The app observes pointer position, button state, scrolling, app launches and output volume changes. It does not inspect dragged files, record audio, collect typed text or send usage analytics. It can temporarily show the system pointer over its own controls. Other apps and macOS can override cursor hiding.
+**Privacy.** Both cats and their animations are bundled for offline use. The app observes pointer position, button state, scrolling, app launches and output volume changes. To recognize cursor shapes, Mission Control and system prompts, it checks the current cursor image and window metadata (owner, layer and bounds) locally. It does not read window titles, capture the screen, inspect dragged files, record audio, collect typed text or send usage analytics. It can temporarily show the system pointer over its own controls. Other apps and macOS can override cursor hiding.
 
 ## Building from source
 

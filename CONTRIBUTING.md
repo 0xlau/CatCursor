@@ -14,15 +14,16 @@ Use macOS 14 or newer and Xcode 26 or newer. The Swift package has no third-part
 - `Tests/` covers pointer motion and rendering.
 - `scripts/` builds, verifies and packages the app.
 
-Run `swift test`, `node Tests/WebKit/TestOverlay.cjs` (Node 22+) and `./scripts/build.sh`. In a graphical macOS session, run `./scripts/smoke.sh` to test the panel and live rendering. Use `LANG_CODE=zh-Hans ./scripts/smoke.sh` for Chinese. The smoke test uses an isolated app bundle and settings domain. Launch the packaged app with `open "dist/Cat Cursor.app" --args --settings`. If you use Xcode, open Package.swift for editing. The bundle script is required to assemble the resources.
+Run `swift test`, `node Tests/WebKit/TestOverlay.cjs` (Node 22+) and `./scripts/build.sh`. Quit any running copy of Cat Cursor first so only the test app controls the pointer. In a graphical macOS session, run `./scripts/smoke.sh` to test the panel and live rendering. Use `LANG_CODE=zh-Hans ./scripts/smoke.sh` for Chinese. The smoke test uses an isolated app bundle and settings domain. Launch the packaged app with `open "dist/Cat Cursor.app" --args --settings`. If you use Xcode, open Package.swift for editing. The bundle script is required to assemble the resources.
 
 ## Manual checks
 
 1. Switch coats, change the three sliders and reopen Settings. Confirm the values persist.
-2. With the system arrow visible, move across a display at minimum speed, then repeat at maximum speed. The first setting should show a chase.
+2. With **System pointer** selected, move across a display at minimum speed, then repeat at maximum speed. The first setting should show a chase.
 3. Drag an empty window. The midpoint of the front paws should follow the grab point while the back legs move. Test a direction change and a drop on another display.
 4. Try clicking and scrolling in the app beneath the cat. Check idle, sleep, wake, Reduce Motion and the menu bar during a Space switch.
-5. Quit while the pointer is hidden. Confirm the arrow returns.
+5. Select **Black dot** and enable idle hiding. Stop for a second, then try a small nudge and a fast move. Check text selection and resize handles with pointer feedback on and off.
+6. Quit while the pointer is hidden. Confirm the arrow returns.
 
 ## Releasing
 

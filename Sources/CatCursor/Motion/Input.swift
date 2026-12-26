@@ -94,3 +94,28 @@ struct OutputVolume {
       && AudioObjectGetPropertyData(object, &addr, 0, nil, &n, &value) == noErr
   }
 }
+
+/// Limit large jumps of the drawing panel, independently of the native dot.
+/// Short moves are 1:1. A click or drag always takes precedence over easing.
+struct ChasePosition {
+  private var previous: CGPoint?
+  private var time = 0.0
+
+  mutating func sample(_ target: CGPoint, at timestamp: Double, lock: Bool) -> CGPoint {
+    let dt = max(0, min(1.0/40, timestamp - time))
+    time = timestamp
+    var next = target
+    if let p = previous, !lock {
+      let dx = target.x - p.x, dy = target.y - p.y
+      let d = hypot(dx, dy)
+      if d > 0 {
+        let baseline = 1250 * dt
+        let travel = baseline + max(0, d - baseline) * (1 - exp(-dt/0.033))
+        let fraction = min(1, min(5400 * dt, travel) / d)
+        next = CGPoint(x: p.x + dx * fraction, y: p.y + dy * fraction)
+      }
+    }
+    previous = next
+    return next
+  }
+}

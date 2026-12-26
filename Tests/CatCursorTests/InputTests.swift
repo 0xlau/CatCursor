@@ -47,4 +47,19 @@ final class InputTests: XCTestCase {
     let next = f.advance(to: second, at: 1000, speed: 400, dragging: false)
     XCTAssertEqual(hypot(next.x - first.x, next.y - first.y), 20, accuracy: 0.00001)
   }
+
+  func testChaseEasesLargeJumpsUntilThePointerIsGrabbed() {
+    for hz in [30.0, 60, 120] {
+      var chase = ChasePosition()
+      let nudge = CGPoint(x: 3, y: 4)
+      let far = CGPoint(x: -2400, y: 700)
+      XCTAssertEqual(chase.sample(.zero, at: 0, lock: false), .zero)
+      XCTAssertEqual(chase.sample(nudge, at: 1 / hz, lock: false), nudge)
+      let step = chase.sample(far, at: 2 / hz, lock: false)
+      XCTAssertLessThan(step.x, nudge.x)
+      XCTAssertGreaterThan(step.y, nudge.y)
+      XCTAssertLessThanOrEqual(hypot(step.x - nudge.x, step.y - nudge.y), 5400 / hz + 0.001)
+      XCTAssertEqual(chase.sample(far, at: 3 / hz, lock: true), far)
+    }
+  }
 }

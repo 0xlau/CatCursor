@@ -2,10 +2,14 @@ import SwiftUI
 import WebKit
 
 enum CatPrefs {
+  static let diameter = "cat.dotDiameter"
+  static let feedback = "cat.pointerFeedback"
+  static let clearance = "cat.clearance"
   static let coat = "cat.orange"
   static let size = "cat.size"
   static let gap = "cat.gap"
   static let speed = "cat.maxFollowSpeed"
+  static let hideIdle = "cat.hideIdle"
   static let hideCursor = "cat.hideCursor"
 }
 
@@ -14,11 +18,16 @@ struct CatSettings: View {
   @AppStorage(CatPrefs.size) private var size = 100.0
   @AppStorage(CatPrefs.gap) private var gap = 0.0
   @AppStorage(CatPrefs.speed) private var speed = CatFollower.instant
+  @AppStorage(CatPrefs.hideIdle) private var hideIdle = true
   @AppStorage(CatPrefs.hideCursor) private var hideCursor = true
 
+  @AppStorage(CatPrefs.diameter) private var diameter = 6
+  @AppStorage(CatPrefs.feedback) private var feedback = true
+  @AppStorage(CatPrefs.clearance) private var clearance = true
+
   var body: some View {
-    VStack(spacing: 20) {
-      CatPreview(orange: orange, size: size, gap: gap, hideCursor: hideCursor)
+    VStack(spacing: 16) {
+      CatPreview(orange: orange, size: size, gap: gap, hideCursor: hideCursor, diameter: diameter)
         .frame(height: 192)
         .allowsHitTesting(false)
         .background(
@@ -38,7 +47,23 @@ struct CatSettings: View {
           .accessibilityElement(children: .contain)
           .accessibilityLabel("Choose a cat")
         }
-      Grid(alignment: .leading, horizontalSpacing: 22, verticalSpacing: 16) {
+      Grid(alignment: .leading, horizontalSpacing: 20, verticalSpacing: 13) {
+        GridRow {
+          Text("Pointer style")
+          Picker("Pointer style", selection: $hideCursor) {
+            Text("System pointer").tag(false)
+            Text("Black dot").tag(true)
+          }.labelsHidden().pickerStyle(.segmented)
+        }
+        GridRow {
+          Text("Dot size")
+          Picker("Dot size", selection: $diameter) {
+            Text("Small").tag(4)
+            Text("Medium").tag(6)
+            Text("Large").tag(8)
+          }.labelsHidden().pickerStyle(.segmented)
+        }.disabled(!hideCursor)
+        Divider()
         row(String(localized: "Cat size"), value: $size, range: 50...150)
         row(String(localized: "Pointer gap"), value: $gap, range: 0...60)
         row(String(localized: "Max follow speed"), value: $speed, range: CatFollower.speeds)
@@ -48,9 +73,28 @@ struct CatSettings: View {
       }
       Divider()
       HStack {
-        Text("Hide system pointer")
+        VStack(alignment: .leading, spacing: 3) {
+          Text("Pointer feedback")
+          Text("Show clicks, text selection, zoom and resize cues.")
+            .font(.caption).foregroundStyle(.secondary)
+        }
         Spacer()
-        Toggle("Hide system pointer", isOn: $hideCursor).labelsHidden().toggleStyle(.switch)
+        Toggle("Pointer feedback", isOn: $feedback).labelsHidden().toggleStyle(.switch)
+      }.disabled(!hideCursor)
+      HStack {
+        Text("Hide the pointer after 1 second of inactivity")
+        Spacer()
+        Toggle("Hide the pointer after 1 second of inactivity", isOn: $hideIdle)
+          .labelsHidden().toggleStyle(.switch)
+      }
+      HStack {
+        VStack(alignment: .leading, spacing: 3) {
+          Text("Keep controls clear")
+          Text("Keep the cat clear of the pointer, window buttons and Dock.")
+            .font(.caption).foregroundStyle(.secondary)
+        }
+        Spacer()
+        Toggle("Keep controls clear", isOn: $clearance).labelsHidden().toggleStyle(.switch)
       }
     }.padding(22).frame(width: 440)
   }
@@ -106,6 +150,7 @@ private struct CatPreview: NSViewRepresentable {
   let size: Double
   let gap: Double
   let hideCursor: Bool
+  let diameter: Int
   func makeCoordinator() -> Bridge { Bridge() }
   func makeNSView(context: Context) -> WKWebView {
     let web = WKWebView()
@@ -118,7 +163,7 @@ private struct CatPreview: NSViewRepresentable {
   }
   func updateNSView(_ web: WKWebView, context: Context) {
     let bridge = context.coordinator
-    bridge.js = "preview(\(orange),\(size/100),\(gap),\(hideCursor))"
+    bridge.js = "preview(\(orange),\(size/100),\(gap),\(hideCursor),\(diameter))"
     if bridge.ready { web.evaluateJavaScript(bridge.js) }
   }
   final class Bridge: NSObject, WKNavigationDelegate {
